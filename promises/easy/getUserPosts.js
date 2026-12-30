@@ -14,6 +14,10 @@
 
 // module.exports = getUserPosts;
 
-function getUserPosts(userId) {}
+function getUserPosts(userId) {
+    return fetchUser(userId).then(user =>
+        fetchPosts(user.id).then(posts => posts)
+    ).catch(err => console.error(err))
+}
 
 module.exports = getUserPosts;
