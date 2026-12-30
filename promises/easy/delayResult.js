@@ -9,7 +9,11 @@
 
 
 function delayResult(value, ms) {
-
+    return new Promise((res)=>{
+        setTimeout(() => {
+            res(value);
+        },ms);
+    });
 }
 
 module.exports = delayResult;
