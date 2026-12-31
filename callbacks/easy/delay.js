@@ -6,7 +6,10 @@
 // with `null` as the first argument and the provided value as the second argument.
 
 function delay(ms, value, callback) {
-   
+   let timerId = setTimeout(()=> {
+    callback(null, value);
+    clearTimeout(timerId);
+   }, ms)
 }
   
 module.exports = delay;
