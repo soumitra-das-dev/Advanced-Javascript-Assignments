@@ -11,7 +11,14 @@
 // // 2. Reject if callback gets an error
 
 function promisify(fn) {
-
+    return async function (...args) {
+        return new Promise((resolve, reject) => {
+            fn(...args, (err, result) => {
+                if (err) reject(err)
+                resolve(result)
+            })
+        })
+    }
 }
 
 module.exports = promisify;
