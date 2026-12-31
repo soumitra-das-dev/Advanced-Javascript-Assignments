@@ -10,7 +10,26 @@
 
 
 function fetchWithTimeout(url, ms, callback) {
+    let completed = false;
+    let timerId = setTimeout(() => {
+        completed = true;
+        callback(new Error("Request Timed Out"));
+        clearTimeout(timerId)
+    }, ms)
 
+    fetch(url, (err, data)=> {
+        if(completed) return;
+
+        completed = true;
+        clearTimeout(timerId);
+
+        if(err){
+            callback(err);
+            return;
+        }
+
+        callback(null, data);
+    })
 }
 
 module.exports = fetchWithTimeout;
