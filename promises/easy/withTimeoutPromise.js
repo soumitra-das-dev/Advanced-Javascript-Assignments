@@ -9,7 +9,18 @@
 // // 2. Reject with "Request Timed Out" if it takes longer than ms
 
 function withTimeoutPromise(promise, ms) {
+    let timer;
 
+    const timeoutPromise = new Promise((resolve, reject) => {
+        timer = setTimeout(() => reject(new Error("Request Timed Out")), ms);
+    })
+
+    return Promise.race([
+        timeoutPromise,
+        Promise.resolve(promise)
+    ]).finally(() => {
+        clearTimeout(timer)
+    })
 }
 
 module.exports = withTimeoutPromise;
