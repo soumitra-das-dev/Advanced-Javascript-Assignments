@@ -5,15 +5,18 @@
 // with the message "Time Limit Exceeded" if execution takes longer than t.
 function timeLimit(fn, t) {
     return function (...args) {
-        return new Promise(async (resolve, reject) => {
-            Promise.race([
-                setTimeout(() => reject("Time Limit Exceeded"), t),
-                Promise.resolve(
-                    resolve(await fn(...args)
-                    ))
-            ])
-
+        let timerId;
+        const timeOutPromise = new Promise((resolve, reject) => {
+            timerId = setTimeout(() =>
+                reject(new Error("Time Limit Exceeded")),
+                t)
         })
+
+        return Promise.race([
+            timeOutPromise,
+            Promise.resolve()
+                .then(() => fn(...args))
+        ])
     }
 }
 
