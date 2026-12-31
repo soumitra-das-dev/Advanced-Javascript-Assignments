@@ -9,7 +9,13 @@
 
 
 function callbackify(fn) {
+    return (...args) => {
+        const cb = args.pop();
 
+        fn(...args)
+            .then(data => cb(null, data))
+            .catch(err => cb(err))
+    }
 }
 
 module.exports = callbackify;
