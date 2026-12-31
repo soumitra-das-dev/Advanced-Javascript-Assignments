@@ -7,7 +7,36 @@
 // the callback with the same result (or error) from the first invocation.
 
 function once(fn) {
+    let invoked = false;
+    let completed = false;
+    let result;
+    let callbacks = [];
+    return function (...args) {
+        const callback = args.pop();
 
+        if (completed) {
+            callback(...result);
+            return;
+        }
+
+        callbacks.push(callback);
+
+        if (invoked) return;
+        invoked = true;
+
+        fn(...args, (err, data) => {
+            result = [err, data];
+
+            completed = true;
+
+            callbacks.forEach(cb => {
+                cb(err, data)
+            })
+
+            callbacks = []
+        })
+
+    }
 }
 
 module.exports = once;
